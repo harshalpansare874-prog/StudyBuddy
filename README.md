@@ -122,34 +122,6 @@ StudyMate-AI/
 └── README.md
 ```
 
-## 🚀 Current Development Progress
-
-- [x] PDF text extraction using PyMuPDF
-- [x] Understanding PDF metadata and page-wise extraction
-- [x] Text cleaning and preprocessing
-- [x] Text chunking
-- [x] Chunk overlap
-- [x] Embedding generation using Sentence Transformers
-- [x] Understanding cosine similarity
-- [x] Basic semantic search
-- [ ] Top-K document retrieval
-- [ ] FAISS integration
-- [ ] RAG pipeline implementation
-- [ ] LLM integration
-- [ ] FastAPI backend
-- [ ] React frontend
-- [ ] PDF page citations
-- [ ] Testing and deployment
-
-## 🌱 Future Improvements
-
-- Support for multiple PDF uploads.
-- Better handling of scanned PDFs using OCR.
-- Conversation history.
-- Improved document retrieval.
-- Source highlighting and page-level references.
-- Support for additional document formats.
-
 ## 🎓 Learning Outcomes
 
 Through this project, I aim to gain practical experience in:
