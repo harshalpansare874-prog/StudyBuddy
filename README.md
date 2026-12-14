@@ -1,14 +1,14 @@
-# 📚 StudyMate AI
+# 📚 StudyBuddy
 
 **An AI-powered study assistant that lets students interact with their study materials using natural language.**
 
-StudyMate AI is a document-based question-answering application that allows students to upload PDF study materials and ask questions about their contents. Instead of manually searching through lengthy notes, students can ask questions in plain English and receive relevant answers grounded in their uploaded documents.
+StudyBuddy AI is a document-based question-answering application that allows students to upload PDF study materials and ask questions about their contents. Instead of manually searching through lengthy notes, students can ask questions in plain English and receive relevant answers grounded in their uploaded documents.
 
 The application uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from documents and generate context-aware answers.
 
 ## 🎯 Project Objective
 
-The goal of StudyMate AI is to make studying more efficient by combining document processing, semantic search, and Large Language Models (LLMs).
+The goal of StudyBuddy AI is to make studying more efficient by combining document processing, semantic search, and Large Language Models (LLMs).
 
 Students should be able to:
 - Upload PDF lecture notes, textbooks, or study materials.
@@ -34,7 +34,7 @@ Students should be able to:
 
 ## 🧠 How It Works
 
-StudyMate AI follows a Retrieval-Augmented Generation (RAG) architecture.
+StudyBuddy AI follows a Retrieval-Augmented Generation (RAG) architecture.
 
 ### 1. Document Processing
 - The user uploads a PDF.
@@ -102,7 +102,7 @@ StudyMate AI follows a Retrieval-Augmented Generation (RAG) architecture.
 ## 📂 Planned Project Structure
 
 ```text
-StudyMate-AI/
+StudyBuddy-AI/
 │
 ├── backend/
 │   ├── main.py
@@ -136,6 +136,6 @@ Through this project, I aim to gain practical experience in:
 
 ## 👨‍💻 About the Project
 
-StudyMate AI is a personal learning project focused on exploring how AI, NLP, and full-stack development can be combined to solve a practical problem in education.
+StudyBuddy AI is a personal learning project focused on exploring how AI, NLP, and full-stack development can be combined to solve a practical problem in education.
 
 **Status:** 🚧 Under Development
