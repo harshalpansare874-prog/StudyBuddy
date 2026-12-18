@@ -1,141 +1,155 @@
-# 📚 StudyBuddy
+# 📚 StudyBuddy AI
 
-**An AI-powered study assistant that lets students interact with their study materials using natural language.**
+An AI-powered study companion that helps students understand their study materials through natural language questions.
 
-StudyBuddy AI is a document-based question-answering application that allows students to upload PDF study materials and ask questions about their contents. Instead of manually searching through lengthy notes, students can ask questions in plain English and receive relevant answers grounded in their uploaded documents.
+Upload a PDF, ask questions about its contents, and receive AI-generated answers grounded in the uploaded document, with page references.
 
-The application uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from documents and generate context-aware answers.
+## Features
 
-## 🎯 Project Objective
+- **PDF Upload:** Upload study materials in PDF format.
+- **Text Extraction:** Extract text from PDF documents using PyMuPDF.
+- **Text Chunking:** Split extracted text into smaller overlapping chunks.
+- **Semantic Search:** Generate embeddings using Sentence Transformers and retrieve relevant content using FAISS.
+- **AI-Powered Answers:** Generate contextual answers using Google's Gemini API.
+- **Page References:** Include original PDF page numbers in answers.
+- **Interactive Chat:** Ask multiple questions through a Streamlit interface.
+- **Document Validation:** Handle PDFs with no extractable text.
+- **Duplicate Detection:** Use SHA-256 hashing to identify previously uploaded files.
 
-The goal of StudyBuddy AI is to make studying more efficient by combining document processing, semantic search, and Large Language Models (LLMs).
+## Tech Stack
 
-Students should be able to:
-- Upload PDF lecture notes, textbooks, or study materials.
-- Ask questions about the uploaded document.
-- Receive answers based on the document's content.
-- Find the original PDF pages supporting the answers.
-- Interact with study materials through a simple interface.
-
-## ⚙️ Tech Stack
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python | Core programming language |
-| PyMuPDF | PDF text extraction |
-| Sentence Transformers | Text embeddings |
-| FAISS | Vector similarity search |
-| FastAPI | Backend API |
-| React.js | Frontend |
-| CSS | User interface styling |
-| LLM API | Natural language answer generation |
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| Language | Python |
+| PDF Processing | PyMuPDF |
+| Embeddings | Sentence Transformers |
+| Vector Search | FAISS |
+| LLM | Google Gemini |
+| Database | SQLite |
+| API Communication | REST API |
 
-*Technologies listed above represent the planned project stack. Some components are still under development.*
-
-## 🧠 How It Works
-
-StudyBuddy AI follows a Retrieval-Augmented Generation (RAG) architecture.
-
-### 1. Document Processing
-- The user uploads a PDF.
-- PyMuPDF extracts text from the document.
-- Extracted text is divided into smaller chunks.
-- Original PDF page numbers are preserved as metadata.
-
-### 2. Embedding Generation
-- Sentence Transformers converts each text chunk into a numerical vector.
-- These embeddings represent the semantic meaning of the text.
-
-### 3. Vector Search
-- FAISS stores and searches document embeddings.
-- When a student asks a question, the question is converted into an embedding.
-- The system retrieves the most relevant document chunks.
-
-### 4. Answer Generation
-- Retrieved chunks are passed to an LLM along with the student's question.
-- The LLM generates an answer using the retrieved context.
-- Relevant PDF page references are provided to help students verify the information.
-
-## 🏗️ Project Architecture
+## Project Architecture
 
 ```text
-              STUDENT
-                 |
-                 v
-          Upload PDF / Ask Question
-                 |
-                 v
-          FRONTEND (React.js)
-                 |
-                 v
-          BACKEND (FastAPI)
-                 |
-          +------+------+
-          |             |
-          v             v
-     PDF Processing   User Query
-     (PyMuPDF)           |
-          |              v
-          v         Query Embedding
-       Chunking           |
-          |               |
-          v               |
-      Embeddings           |
-          |               |
-          v               v
-             FAISS
-          Vector Search
-                 |
-                 v
-         Relevant Chunks
-                 |
-                 v
-             LLM API
-                 |
-                 v
-          Generated Answer
-                 |
-                 v
-        Answer + Page Sources
+                STUDENT
+                   |
+                   v
+             STREAMLIT UI
+                   |
+                   v
+                FASTAPI
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+      PDF UPLOAD        USER QUERY
+          |                 |
+          v                 v
+     TEXT EXTRACTION   QUERY EMBEDDING
+          |                 |
+          v                 v
+      CHUNKING          FAISS SEARCH
+          |                 |
+          v                 v
+      EMBEDDINGS <---- RETRIEVED CHUNKS
+          |                 |
+          v                 v
+         FAISS          GEMINI API
+                            |
+                            v
+                     GENERATED ANSWER
+                            |
+                            v
+                       STREAMLIT UI
 ```
 
-## 📂 Planned Project Structure
+## Project Structure
 
 ```text
-StudyBuddy-AI/
+StudyBuddy/
 │
 ├── backend/
-│   ├── main.py
-│   ├── pdf_processor.py
-│   ├── chunking.py
+│   ├── database.py
 │   ├── embeddings.py
-│   ├── vector_store.py
-│   └── rag_pipeline.py
+│   ├── ingestion.py
+│   ├── main.py
+│   ├── rag.py
+│   └── vector_store.py
 │
 ├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
+│   ├── assets/
+│   │   └── studybuddy_logo.webp
+│   └── app.py
 │
-├── requirements.txt
+├── .env
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-## 🎓 Learning Outcomes
+## Installation and Setup
 
-Through this project, I aim to gain practical experience in:
+### 1. Clone the repository
 
-- Natural Language Processing (NLP).
-- Text embeddings and semantic search.
-- Vector databases and similarity search.
-- Retrieval-Augmented Generation (RAG).
-- API development using FastAPI.
-- Frontend development using React.
-- Integrating AI models into real-world applications.
+```bash
+git clone YOUR_REPOSITORY_URL
+cd StudyBuddy
+```
 
-## 👨‍💻 About the Project
+### 2. Create a virtual environment
 
-StudyBuddy AI is a personal learning project focused on exploring how AI, NLP, and full-stack development can be combined to solve a practical problem in education.
+```bash
+python -m venv venv
+```
 
-**Status:** 🚧 Under Development
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Get your API key from Google AI Studio.
+
+### 5. Start the backend
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Backend documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 6. Start the frontend
+
+Open another terminal and run:
+
+```bash
+streamlit run frontend/app.py
+```
+
+The application will open in your browser.
+
+## Current Limitations
+
+- OCR support for scanned PDFs is not implemented.
+- FAISS indexes are currently stored in application memory.
+- Chat history is maintained within the Streamlit session.
